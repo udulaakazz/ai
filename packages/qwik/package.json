@@ -1,0 +1,74 @@
+{
+  "name": "@ai-sdk/qwik",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "main": "./dist/index.qwik.cjs",
+  "qwik": "./dist/index.qwik.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.qwik.mjs",
+      "require": "./dist/index.qwik.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "pnpm clean && vite build --mode lib",
+    "build:watch": "pnpm clean && vite build --mode lib --watch",
+    "clean": "rm -rf dist *.tsbuildinfo",
+    "lint": "eslint \"./**/*.ts*\"",
+    "type-check": "tsc --noEmit",
+    "prettier-check": "prettier --check \"./**/*.ts*\"",
+    "test": "vitest --run",
+    "test:update": "vitest --run -u",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "ai": "workspace:*",
+    "@ai-sdk/provider-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@builder.io/qwik": "^1.10.0",
+    "@types/node": "20.17.24",
+    "@vercel/ai-tsconfig": "workspace:*",
+    "eslint": "8.57.1",
+    "eslint-config-vercel-ai": "workspace:*",
+    "typescript": "5.8.3",
+    "vite": "^5.0.0",
+    "vitest": "^2.1.4",
+    "zod": "3.25.76"
+  },
+  "peerDependencies": {
+    "@builder.io/qwik": "^1.0.0",
+    "zod": "^3.25.76 || ^4"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://ai-sdk.dev/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vercel/ai.git",
+    "directory": "packages/qwik"
+  },
+  "bugs": {
+    "url": "https://github.com/vercel/ai/issues"
+  },
+  "keywords": [
+    "ai",
+    "qwik"
+  ]
+}
